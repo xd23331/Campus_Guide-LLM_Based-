@@ -1,0 +1,5 @@
+# 使用说明：Git检出时保持Windows启动器CRLF，其余文本由Git识别。
+* text=auto
+*.bat text eol=crlf
+*.py text eol=lf
+*.md text eol=lf

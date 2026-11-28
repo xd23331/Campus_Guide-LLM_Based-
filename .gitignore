@@ -1,0 +1,12 @@
+.venv*/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+模型配置.py
+data/
+dist/
+.idea/
+.vscode/
+*.log
+*PRIVATE*

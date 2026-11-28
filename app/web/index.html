@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- 使用说明：由GET /返回，不要直接双击HTML；双击根目录启动网站.bat。
+     第十七天展示回答、实际引用和本机全文；只有勾选授权并通过最终确认才发起问答。
+     修改交互时同步更新网站使用说明.md、web脚本及第十六/十七天测试。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>校园办事指南 · 智能问答</title>
+  <link rel="icon" href="/assets/document.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/evidence.js" defer></script>
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="校园办事指南首页">
+      <img src="/assets/document.svg" width="32" height="38" alt="">
+      <span>校园办事指南<span class="brand-subtitle">智能问答</span></span>
+    </a>
+    <div class="top-actions">
+      <button class="nav-button" id="open-documents" type="button">通知目录</button>
+      <span class="connection" id="connection" role="status"><span class="dot"></span><span id="connection-text">检查服务中</span></span>
+      <a class="docs-link" href="/docs" target="_blank" rel="noopener noreferrer">接口文档 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="question-section" aria-labelledby="question-heading">
+      <div class="section-heading"><span class="section-number">01</span><h1 id="question-heading">咨询事项</h1><span class="local-label">仅本机</span></div>
+      <form id="question-form" novalidate>
+        <div class="field-heading"><label for="question">你想了解什么？</label><output id="character-count" for="question">0 / 500</output></div>
+        <textarea id="question" name="question" rows="6" aria-describedby="input-error" placeholder="例如：示例校园卡补办需要携带哪些证件？"></textarea>
+        <p id="input-error" class="field-error" role="alert"></p>
+        <fieldset class="examples">
+          <legend>常见事项</legend>
+          <button type="button" class="example" data-question="示例校园卡补办需要携带哪些证件？">示例校园卡补办 <span aria-hidden="true">↗</span></button>
+          <button type="button" class="example" data-question="示例活动室需要提前几天预约？">示例活动室预约 <span aria-hidden="true">↗</span></button>
+          <button type="button" class="example" data-question="示例图书馆每名学生最多可借几本书？">示例图书馆借阅 <span aria-hidden="true">↗</span></button>
+        </fieldset>
+        <div class="settings-row">
+          <div class="select-field"><label for="top-k">候选片段数</label><select id="top-k" name="top_k">
+            <option value="1">1 个</option><option value="2">2 个</option><option value="3" selected>3 个</option><option value="4">4 个</option>
+            <option value="5">5 个</option><option value="6">6 个</option><option value="7">7 个</option><option value="8">8 个</option>
+          </select></div>
+          <span class="budget">上下文上限 <strong>6,000</strong> 字符</span>
+        </div>
+        <label class="consent-row budget-option"><input id="fit-context-budget" name="fit_context_budget" type="checkbox"><span>预算内选片</span></label>
+        <div class="form-actions">
+          <button class="primary-button" id="preview-button" type="submit">预览材料 <span aria-hidden="true">→</span></button>
+          <button class="text-button" id="reset-question" type="button">清空</button>
+        </div>
+        <p id="draft-status" class="draft-status" role="status" aria-live="polite">尚未提交问题</p>
+      </form>
+      <aside class="privacy-note" aria-label="外发状态">
+        <span class="privacy-bar"></span>
+        <div><strong id="privacy-status">尚未外发</strong><p>预览仅在本机运行。确认后，问题和完整候选会发往本机配置的外部模型，可能计费。历史通知不代表当前政策。</p></div>
+      </aside>
+    </section>
+
+    <section class="evidence-section" aria-labelledby="evidence-heading">
+      <div class="section-heading"><span class="section-number">02</span><h2 id="evidence-heading">候选材料</h2><span class="count-badge" id="candidate-count">0</span></div>
+      <div class="empty-material" id="material-empty">
+        <img src="/assets/document.svg" width="48" height="58" alt="">
+        <h3>尚未检索</h3>
+        <p>等待本机预览</p>
+      </div>
+      <div class="preview-summary" id="preview-summary" role="status" aria-live="polite"></div>
+      <div id="candidate-list" class="candidate-list"></div>
+      <details class="full-material" id="full-material" hidden>
+        <summary>完整外发材料</summary>
+        <pre id="material-text"></pre>
+      </details>
+      <div class="material-footer"><span>来源</span><span>发布日期</span><span>原文片段</span></div>
+      <section class="answer-section" aria-labelledby="answer-heading">
+        <div class="section-heading"><span class="section-number">03</span><h2 id="answer-heading">回答与引用</h2><span class="pending-label" id="answer-status">未生成</span></div>
+        <div class="answer-empty" id="answer-empty"><span class="empty-rule"></span><p>暂无回答与引用</p></div>
+        <p id="answer-text" class="answer-text" hidden></p>
+        <div id="answer-details" hidden>
+          <p id="refusal-reason" class="refusal-reason" hidden></p>
+          <dl id="answer-metrics" class="answer-metrics"></dl>
+          <p id="answer-notice" class="answer-notice"></p>
+          <h3 class="citations-heading">实际引用 <span id="citation-count">0</span></h3>
+          <div id="citation-list" class="citation-list"></div>
+          <p id="citation-empty" class="citation-empty" hidden>本次没有可展示的已核验引用；候选材料不等于实际引用。</p>
+        </div>
+        <label class="consent-row"><input id="external-consent" type="checkbox" disabled><span>我已核对问题、完整候选及本机配置的服务商，允许外发并接受可能费用与历史通知风险。</span></label>
+        <p class="consent-note">预览10分钟有效，仅可使用一次。调用失败或超时也可能计费，不会自动重试。</p>
+        <button class="generate-button" id="generate-answer" type="button" disabled title="先预览并明确勾选外发确认">确认外发并生成 <span aria-hidden="true">→</span></button>
+      </section>
+    </section>
+  </main>
+  <footer class="page-footer"><span>校园通知知识库</span><span>本机学习项目 · 引文匹配不代表语义正确</span></footer>
+  <dialog id="document-dialog" aria-labelledby="document-dialog-heading">
+    <header class="document-dialog-header">
+      <h2 id="document-dialog-heading">通知资料</h2>
+      <button class="text-button" id="close-documents" type="button">关闭</button>
+    </header>
+    <div class="document-toolbar">
+      <button class="text-button" id="back-to-documents" type="button" hidden>返回目录</button>
+      <div id="document-filter" class="document-filter">
+        <label for="document-search">筛选通知</label>
+        <input id="document-search" type="search" placeholder="标题或发布部门" autocomplete="off">
+      </div>
+      <button class="text-button" id="reload-documents" type="button">重新加载</button>
+    </div>
+    <div class="document-dialog-body" id="document-dialog-body">
+      <p id="document-message" role="status" aria-live="polite"></p>
+      <p id="document-count" class="document-count" hidden></p>
+      <div id="document-list" class="document-list"></div>
+      <article id="document-reader" hidden>
+        <h3 id="document-title"></h3>
+        <p id="document-meta" class="document-meta"></p>
+        <div id="document-source"></div>
+        <div id="document-warnings" class="document-warnings"></div>
+        <p id="document-location" class="document-location" role="status"></p>
+        <div id="document-content" class="document-content" tabindex="-1" aria-label="通知完整正文"></div>
+      </article>
+    </div>
+  </dialog>
+  <noscript><p class="noscript">JavaScript未启用，本地输入检查不可用；仍可访问<a href="/docs">接口文档</a>。</p></noscript>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# 使用说明：已装完整运行环境时无需重复安装；公开版测试只使用标准库unittest。
+-r requirements-embedding.txt

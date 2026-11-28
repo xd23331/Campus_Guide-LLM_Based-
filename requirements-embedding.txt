@@ -1,0 +1,10 @@
+# 使用说明：Windows x64 / CPython 3.12；先安装CPU版torch，再安装本文件。
+# python -m pip install torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+# python -m pip install -r requirements-embedding.txt --index-url https://pypi.org/simple
+# constraints-lock.txt固定本次实际验证的传递依赖；不适用于未验证的其他平台。
+-c constraints-lock.txt
+-r requirements.txt
+numpy==2.5.5
+torch==2.15.0+cpu
+sentence-transformers==6.3.0
+transformers==5.24.1

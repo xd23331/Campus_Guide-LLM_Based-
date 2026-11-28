@@ -1,0 +1,13 @@
+# 使用说明：在项目根目录执行以下命令安装依赖。
+# .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# FastAPI：编写接口，并提供参数校验和自动接口文档。
+fastapi>=0.115,<1.0
+# Uvicorn：运行 FastAPI；standard 包含开发时自动重载等配套依赖。
+uvicorn[standard]>=0.30,<1.0
+# pypdf：第三天开始按页提取普通 PDF 的文字层，不包含 OCR。
+pypdf>=5.0,<8.0
+# Beautiful Soup：第二天用于解析通知网页中的标题、发布时间和正文。
+beautifulsoup4>=4.12,<5.0
+# 第五天：发送模型HTTP请求；仅显式确认后联网，不自动重试。
+httpx>=0.27,<1.0
